@@ -1,0 +1,37 @@
+﻿@page
+@model WebEcommerceRazor.Pages.Admin.CategoriasRepo.VerModel
+@{
+    ViewData["Title"] = "Detalle de Categoria";
+}
+
+<div class="container mb-4">
+    <div class="d-flex justify-content-center align-items-center mb-4">
+        <h1>Detalle de categoria</h1>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h1>@Model.category.Name</h1>
+    </div>
+    <div class="card-body">
+        <p><strong>Id:</strong>@Model.category.Id</p>
+        <p><strong>Nombre:</strong>@Model.category.Name</p>
+        <p><strong>Prioridad de Visualización:</strong>@Model.category.DisplayOrder.ToString()</p>
+        <p><strong>Fecha de Creación:</strong>@Model.category.CreatedDateTime.ToString()</p>
+       
+    </div>
+</div>
+
+<div class="container mt-4">
+    <a asp-page="Index" class="btn btn-sm btn-secondary"><i class="bi bi-arrow-left bt-sm"></i> Regresar</a>
+    <a asp-page="Editar" asp-route-id="@Model.category.Id" class="btn btn-sm btn-warning"><i class="bi bi-pencil-square"></i> Editar</a>
+    @Html.AntiForgeryToken()
+    <button class="btn btn-danger btn-delete btn-sm" data-id="@Model.category.Id" data-name="@Model.category.Name">
+        <i class="bi bi-trash"></i> Eliminar
+    </button>
+</div>
+
+@section Scripts {
+    <script src="~/js/Category/DeleteFromView.js"></script>
+}

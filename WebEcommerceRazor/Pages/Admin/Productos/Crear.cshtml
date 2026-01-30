@@ -1,0 +1,69 @@
+﻿
+@page
+@model WebEcommerceRazor.Pages.Admin.Productos.CrearModel
+@{
+    ViewData["Title"] = "Crear Producto";
+}
+
+<div class="container mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Crear Producto</h1>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div asp-validation-summary="All" class="alert alert-danger" id="validation-summary"></div>
+        <div class="mb-3">
+            <label asp-for="product.Name" class="form-label">Producto:</label>
+            <input asp-for="product.Name" class="form-control" placeholder="Nombre del producto" />
+            <span asp-validation-for="product.Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="product.Description" class="form-label">Descripcion:</label>
+            <input asp-for="product.Description" class="form-control" placeholder="Descripcion del producto" />
+            <span asp-validation-for="product.Description" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="product.CategoryId" class="form-label">Categoria:</label>
+            <div class="input-group">
+                <select asp-for="product.CategoryId" asp-items="Model.categoriesListItem" class="form-control">
+                    <option value="">-- Seleccione una categoría --</option>
+                </select>
+            </div>
+            @* <input asp-for="product.CategoryId" class="form-control" placeholder="Categoria del producto" /> *@
+            <span asp-validation-for="product.CategoryId" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="product.Price" class="form-label">Precio:</label>
+            <input asp-for="product.Price" class="form-control" placeholder="Precio $" />
+            <span asp-validation-for="product.Price" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="product.StockQuantity" class="form-label">Cantidad:</label>
+            <input asp-for="product.StockQuantity" class="form-control" placeholder="Cantidad del producto" />
+            <span asp-validation-for="product.StockQuantity" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="uploadImage" class="form-label">Imagen:</label>
+            <input type="file" asp-for="uploadImage" class="form-control" placeholder="Imagen del producto" />
+            <span asp-validation-for="uploadImage" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a asp-page="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Cancelar</a>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-database-add"></i> Crear</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Mostrar el resumen de validación si hay errores
+        document.addEventListener("DOMContentLoaded", function () {
+            const validationSummary = document.getElementById("validation-summary");
+            if(validationSummary.innerHTML.trim() !== ""){
+                validationSummary.classList.remove("d-none");
+            }
+    </script>
+}

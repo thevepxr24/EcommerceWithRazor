@@ -1,0 +1,132 @@
+﻿@page
+@model WebEcommerceRazor.Pages.Admin.Categorias.IndexModel
+@{
+    ViewData["Title"] = "Lista de categorias";
+}
+
+<div class="container mt-4">
+    @if(TempData["success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>¡Éxito!</strong> @TempData["success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Lista de categorias</h1>
+        <a asp-page="Crear" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Crear</a>
+    </div>
+    @if (Model.Categories != null && Model.Categories.Any())
+    {
+        <table class="table table-striped table-bordered align-text-top" id="categoriesTable">
+            <thead class="table-dark>">
+                <tr>
+                    <th>Id</th>
+                    <th>@Html.DisplayNameFor(model => model.Categories[0].Name)</th>
+                    <th>@Html.DisplayNameFor(model => model.Categories[0].CreatedDateTime)</th>
+                    <th>@Html.DisplayNameFor(model => model.Categories[0].DisplayOrder)</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody class="align-items-center">
+                @foreach (var category in Model.Categories)
+                {
+                    <tr>
+                        <td>@category.Id</td>
+                        <td>@category.Name</td>
+                        <td>@category.CreatedDateTime.ToString("dd/MM/yyyy")</td>
+                        <td class="align-content-center">@category.DisplayOrder</td>
+                        <td>
+                            <a asp-page="Editar" asp-route-id="@category.Id" class="btn btn-sm btn-warning"><i class="bi bi-pencil-square"></i> Editar</a>
+                            @* <a asp-page="Eliminar" asp-route-id="@category.Id" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i>Eliminar</a> *@
+                            <a asp-page="Ver" asp-route-id="@category.Id" class="btn btn-sm btn-secondary"><i class="bi bi-eye"></i>Ver</a>
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-danger btn-delete" data-id="@category.Id" data-name="@category.Name">
+                                <i class="bi bi-trash"></i> Eliminar
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info" role="alert">
+            No hay categorias disponibles. Por favor, cree una nueva categoria.
+        </div>
+    }
+</div>
+
+@* <div class="text-center">
+    <button onclick="testAlert()" class="btn btn-primary">Test SweetAlert</button>
+</div> *@
+
+@section Scripts {
+    <script>
+        $(document).ready(function()
+        {
+            $("#categoriesTable").DataTable({
+                language:{
+                    URL: '//cdn.datatables.net/plug-ins/1.13.4/i18n/es-ES.json'
+                },
+                pageLength:10,
+                ordering:true,
+                searching:true
+            })
+        }
+        )
+    </script>
+    <script>
+        document.querySelectorAll('.btn-delete').forEach(button => {
+            button.addEventListener('click', function () {
+                const categoriaId = this.getAttribute('data-id');
+                const categoriaName = this.getAttribute('data-name');
+
+                Swal.fire({
+                    title: `¿Estás seguro de eliminar la categoría "${categoriaName}"?`,
+                    text: "Esta acción no se puede deshacer.",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#d33",
+                    cancelButtonColor: "#3085d6",
+                    confirmButtonText: "Sí, eliminar",
+                    cancelButtonText: "Cancelar"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        console.log(JSON.stringify(categoriaId));
+                        fetch("?handler=Delete", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "RequestVerificationToken": document.querySelector('input[name="__RequestVerificationToken"]').value
+                            },
+                            body: JSON.stringify(categoriaId)
+
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                Swal.fire(
+                                    "Eliminado",
+                                    `La categoría "${categoriaName}" ha sido eliminada.`,
+                                    "success"
+                                ).then(() => {
+                                     if (data.url) {
+                                        window.location.href = data.url;
+                                    }
+                                });
+                            } else {
+                                Swal.fire(
+                                    "Error",
+                                    data.message || "Ocurrió un problema al eliminar la categoría.",
+                                    "error"
+                                );
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+}

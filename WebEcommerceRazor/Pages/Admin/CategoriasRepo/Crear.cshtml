@@ -1,0 +1,42 @@
+﻿@page
+@model WebEcommerceRazor.Pages.Admin.CategoriasRepo.CrearModel
+@{
+    ViewData["Title"] = "Crear Categoria";
+}
+
+<div class="container mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Crear Categoria</h1>
+    </div>
+
+    <form method="POST">
+        <div asp-validation-summary="All" class="alert alert-danger" id="validation-summary"></div>
+        <div class="mb-3">
+            <label asp-for="category.Name" class="form-label">Categoria:</label>
+            <input asp-for="category.Name" class="form-control" placeholder="Nombre de categoria" />
+            <span asp-validation-for="category.Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="category.DisplayOrder" class="form-label">Nivel:</label>
+            <input asp-for="category.DisplayOrder" class="form-control" placeholder="1" />
+            <span asp-validation-for="category.DisplayOrder" class="text-danger"></span>
+        </div>
+        <div class="d-flex justify-content-between">
+            <a asp-page="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Cancelar</a>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-database-add"></i> Crear</button>
+        </div>
+    </form>
+ </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Mostrar el resumen de validación si hay errores
+        document.addEventListener("DOMContentLoaded", function () {
+            const validationSummary = document.getElementById("validation-summary");
+            if(validationSummary.innerHTML.trim() !== ""){
+                validationSummary.classList.remove("d-none");
+            }
+    </script>
+}

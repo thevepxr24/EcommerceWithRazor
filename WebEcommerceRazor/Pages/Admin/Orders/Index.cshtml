@@ -1,0 +1,49 @@
+﻿@page
+@model WebEcommerceRazor.Pages.Admin.Orders.IndexModel
+@{
+    ViewData["Title"] = "Orders Management";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Orders Management</h1>
+    @if(Model.Orders != null && Model.Orders.Any())
+    {
+        <table id="ordersTable" class="table table-stripe table-bordered align-text-top">
+            <thead class="table-dark">
+                <tr>
+                    <th>Id</th>
+                    <th>@Html.DisplayNameFor(model => model.Orders.First().UserName)></th>
+                    <th>@Html.DisplayNameFor(model => model.Orders.First().ApplicationUserId)></th>
+                    <th>@Html.DisplayNameFor(model => model.Orders.First().TotalOrder)></th>
+                    <th>@Html.DisplayNameFor(model => model.Orders.First().PaymentIntentId)></th>
+                    <th>@Html.DisplayNameFor(model => model.Orders.First().PhoneNumber)></th>
+                    <th>@Html.DisplayNameFor(model => model.Orders.First().CreationDate)></th>
+                    <th>@Html.DisplayNameFor(model => model.Orders.First().State)></th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model.Orders)
+                {
+                  <tr>
+                      <td>@order.Id</td>
+                        <td>@order.UserName</td>
+                        <td>@order.ApplicationUserId</td>
+                        <td>$ @order.TotalOrder</td>
+                        <td>@order.PaymentIntentId</td>
+                        <td>@order.PhoneNumber</td>
+                        <td>@order.CreationDate</td>
+                        <td>@order.State</td>
+                        <td>
+                            <a asp-page="Detalle" asp-route-OrderId="@order.Id" class="btn btn-sm btn-secondary"><i class="bi bi-info-circle-fill"></i>Detalle</a>
+                        </td>
+                  </tr>  
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@section Scripts{
+    <script src="~/js/Orders/Table.js"></script>
+}

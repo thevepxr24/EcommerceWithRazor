@@ -1,0 +1,27 @@
+﻿@page
+@model WebEcommerceRazor.Pages.Admin.Categorias.EliminarModel
+@{
+    ViewData["Title"] = "Eliminar categoria";
+}
+
+<div class="container mb-4">
+    <div class="d-flex justify-content-center align-items-center mb-4">
+        <h1>Eliminar categoria</h1>
+    </div>
+</div>
+
+<form method="POST">
+    <input asp-for="category.Id" hidden />
+    <div class="mb-3">
+        <label asp-for="category.Name" class="form-label">Categoria:</label>
+        <input asp-for="category.Name" class="form-control" placeholder="Nombre de categoria" readonly/>
+        <span asp-validation-for="category.Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="category.DisplayOrder" class="form-label">Nivel:</label>
+        <input asp-for="category.DisplayOrder" class="form-control" placeholder="1" readonly/>
+        <span asp-validation-for="category.DisplayOrder" class="text-danger"></span>
+    </div>
+    <a asp-page="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Cancelar</a>
+    <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Eliminar</button>
+</form>

@@ -1,0 +1,59 @@
+﻿@page
+@model WebEcommerceRazor.Pages.Admin.Productos.VerModel
+@{
+    ViewData["Title"] = "Detalle de Producto";
+}
+
+<div class="container mb-4">
+    <div class="d-flex justify-content-center align-items-center mb-4">
+        <h1>Detalle de producto</h1>
+    </div>
+
+    <div class="row">
+        <div class="col-7">
+            <div class="card">
+                <div class="card-header">
+                    <h2>@Model.product.Name</h2>
+                </div>
+                <div class="card-body">
+                    @if (Model.product.ImageUrl != null && Model.product.ImageUrl != "")
+                    {
+                        <div class="d-flex justify-content-center align-items-center mb-4 border-1">
+                            <img class="align-content-center rounded-2" src="@Url.Content($"~/assets/images/products/{Model.product.ImageUrl}")" alt="Imagen de @Model.product.Name" style="width:400px; height:auto;" />
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-5">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Información del producto</h2>
+                </div>
+                <div class="card-body">
+                    <p><strong>Id:</strong>@Model.product.Id</p>
+                    <p><strong>Nombre:</strong>@Model.product.Name</p>
+                    <p><strong>Descripción:</strong>@Model.product.Description</p>
+                    <p><strong>Categoria:</strong>@Model.product.Category.Name</p>
+                    <p><strong>Precio:</strong>$ @Model.product.Price</p>
+                    <p><strong>Cantidad:</strong>@Model.product.StockQuantity</p>
+                    <p><strong>Fecha de Creación:</strong>@Model.product.CreatedDateTime.ToString()</p>
+                </div>
+                <div class="card-footer">
+                    <div class="container mt-2 mb-2 align-content-center w-100">
+                        <a asp-page="Index" class="btn btn-sm btn-secondary"><i class="bi bi-arrow-left bt-sm"></i> Regresar</a>
+                        <a asp-page="Editar" asp-route-id="@Model.product.Id" class="btn btn-sm btn-warning"><i class="bi bi-pencil-square"></i> Editar</a>
+                        @Html.AntiForgeryToken()
+                        <button class="btn btn-danger btn-delete btn-sm" data-id="@Model.product.Id" data-name="@Model.product.Name">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/Product/DeleteFromView.js"></script>
+}

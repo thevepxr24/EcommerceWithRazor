@@ -1,0 +1,20 @@
+﻿@page
+@model WebEcommerceRazor.Pages.Client.Cart.OrderConfirmModel
+@{
+    ViewData["Title"] = "Confirmar Orden";
+}
+
+
+<div class="container row">
+    <div class="col-12 text-center">
+        <h1 class="text-success text-center">Orden Creada Correctamente</h1>
+        El Número de Orden es: @Model.OrderId
+        <img src="~/assets/images/imagen-confirmacion.png" width="90%" />
+    </div>
+    <div class="col-12 text-center">
+        <br />
+        Su orden ha sido creada correctamente.
+        Gracias por tu compra!
+    </div>
+</div>
+
